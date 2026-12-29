@@ -68,7 +68,6 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	default_theme.default_font = font_body
-	ProjectSettings.set_setting("gui/theme/custom", default_theme)
 	
 	audio.load_background_music(bg_music)
 
