@@ -2,7 +2,7 @@
 
 [ext_resource type="AudioStream" uid="uid://l85laxubnsmo" path="res://ui/tutorial/audio/female/tut-medium.ogg" id="1_58hka"]
 [ext_resource type="Texture2D" uid="uid://lba1ephptv8l" path="res://ui/tutorial/images/tut-medium.png" id="2_kinyx"]
-[ext_resource type="Script" uid="uid://dbnf0revlghrs" path="res://puzzle-framework/tutorial/puzzle_tutorial_stage.gd" id="2_txyjy"]
+[ext_resource type="Script" uid="uid://dbnf0revlghrs" path="res://puzzle-framework/parts/tutorial/puzzle_tutorial_stage.gd" id="2_txyjy"]
 
 [resource]
 script = ExtResource("2_txyjy")

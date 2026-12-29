@@ -99,7 +99,7 @@ func fail(err:String) -> void:
 	print("PuzzleVisualizer | GameOver | " + err)
 	PuzzleFramework.finish_puzzle(false)
 
-func _on_cell_clicked(area:AreaClickable) -> void:
+func _on_cell_clicked(area:PuzzleAreaClickable) -> void:
 	if commands.is_busy(): return
 	execute_cell_click((area.get_target() as Cell).data)
 

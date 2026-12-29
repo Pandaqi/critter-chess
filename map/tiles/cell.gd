@@ -10,7 +10,7 @@ var data : CellData
 @export var critter : Critter
 @export var collectible : Collectible
 @export var corners : CornerIcons
-@export var area_clickable : AreaClickable
+@export var area_clickable : PuzzleAreaClickable
 
 @export_group("Effects")
 @export var anim_player : AnimationPlayer
@@ -111,7 +111,7 @@ func _on_data_changed() -> void:
 
 func on_collectible_collected() -> void:
 	PuzzleAudio.play_audio_nice(audio_collectible)
-	var p : ParticlesTreasure = particles_collectible.instantiate()
+	var p : PuzzleParticlesTreasure = particles_collectible.instantiate()
 	p.set_position(position)
 	p.z_index = 512
 	get_parent().add_child(p)
