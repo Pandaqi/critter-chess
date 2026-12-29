@@ -17,12 +17,12 @@ static func apply_pitch_shift(ap:Node) -> void:
 	var rand_num := randi_range(-2, 2)
 	ap.pitch_scale = pow(base, rand_num)
 
-# Done in enter_tree to ensure it grabs all buttons added later
+# Done in enter_tree: buses must exist before the saved volumes are set, and it grabs all buttons added later
 func _enter_tree() -> void:
+	create_audio_busses()
 	get_tree().node_added.connect(_on_node_added)
 
 func _ready() -> void:
-	create_audio_busses()
 	create_audio_players()
 
 func create_audio_busses() -> void:
