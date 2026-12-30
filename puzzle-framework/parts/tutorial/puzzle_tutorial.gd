@@ -23,6 +23,9 @@ var pointer : Node2D
 
 var start_delay := 0.5 # seconds
 
+## Skips the tutorial in debug builds, while working on a game
+@export var debug_disabled := false
+
 ## Populate this list with the right objects after creating/visualizing the puzzle
 ## (Example: fill it with the object to click for every turn of the solution, so that tutorial stages can directly reference them)
 ## (Example: fill it with the major UI elements so tutorial stages can highlight and explain them)
@@ -33,6 +36,7 @@ signal end_reached()
 
 func _enter_tree() -> void:
 	if not PuzzleSettings.get_value("show_tutorial"): return
+	if debug_disabled and OS.is_debug_build(): return
 	
 	# listen to the signal that the tutorial can start
 	PuzzleFramework.puzzle_started.connect(_on_puzzle_started)

@@ -49,6 +49,12 @@ func _on_undo_finished(_cmds:Array[PuzzleCommand]) -> void:
 func _on_puzzle_started() -> void:
 	refresh_turns()
 
+## Forgets the solution and every turn, for games that restart a puzzle in place
+func clear() -> void:
+	solution = []
+	solution_index = -1
+	history = []
+
 func has_turns() -> bool:
 	return count() > 0
 
